@@ -34,3 +34,12 @@ Host limitations: first visit runs the host's JavaScript check (aes.js, cookie `
 | Computed text contrast of 549 text elements per theme, at 1280 px | none below 4.5:1 in light or dark |
 | Piano key lights the note grid, then the grid returns to idle | passed |
 | Reduced motion, other browsers, sound by ear, hosted redesign | not run |
+
+## Hosted redesign, 2026-12-03 (AI agent, built-in Chromium browser)
+| Check | Result |
+|---|---|
+| SHA-256 prefix of 23 public files equal to commit 2fc6092's build | 23 of 23 |
+| Defect found: host sent max-age of 30 days, the browser showed the old page | Fixed: Cache-Control no-cache in .htaccess; 22 of 22 responses now carry no-cache (404.html not fetched) |
+| HTTP to HTTPS, kk contact form errors and prepared text | passed (the form page may have come from cache) |
+| kk portfolio at 375 px | no overflow, four repository cards |
+| Phone, other browsers, human tester | not run |
