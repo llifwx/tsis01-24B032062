@@ -21,11 +21,12 @@ function play(key) {
 for (const key of document.querySelectorAll('.key')) key.addEventListener('click', () => play(key));
 
 // Note grid above the piano: one ripple on load and one per note, then drawing stops. No motion if reduced.
+const motion = window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const grid = document.getElementById('grid');
 if (grid) {
   const COLS = 39, ROWS = 7, LIFE = 1600, still = matchMedia('(prefers-reduced-motion: reduce)');
   const g = grid.getContext('2d');
-  let waves = [], running = false;
+  let waves = [], running = false, loaded = false;
   const draw = now => {
     const box = grid.getBoundingClientRect(), r = window.devicePixelRatio || 1, css = getComputedStyle(grid);
     grid.width = box.width * r;
@@ -47,6 +48,12 @@ if (grid) {
   };
   ripple = semi => {
     if (still.matches) return;
+    const note = document.createElement('span');
+    note.className = 'note';
+    note.textContent = semi % 2 ? '♪' : '♫';
+    note.style.setProperty('--x', `${(semi + 0.5) / 13 * 100}%`);
+    if (loaded) grid.nextElementSibling.append(note);
+    setTimeout(() => note.remove(), 1200);
     waves.push({ x: (semi + 0.5) * 3, t: performance.now() });
     if (!running) { running = true; requestAnimationFrame(draw); }
   };
@@ -54,7 +61,14 @@ if (grid) {
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!running) requestAnimationFrame(draw); });
   draw(performance.now());
   ripple(6);
+  loaded = true;
 }
+// Cards light up under the pointer.
+if (motion) for (const card of document.querySelectorAll('.card')) card.addEventListener('pointermove', e => {
+  const b = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${e.clientX - b.left}px`);
+  card.style.setProperty('--my', `${e.clientY - b.top}px`);
+});
 
 const form = document.getElementById('helper');
 if (form) {

@@ -46,7 +46,7 @@ test('T05 portfolio has ten described subjects and four linked projects (AC-04)'
 test('T06 every internal link and asset resolves', () => {
   for (const f of html) for (const [, u] of get(f).matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^https:/.test(u) || u.startsWith('#')) continue;
-    const [path, hash] = u.split('#');
+    const hash = u.split('#')[1], path = u.split(/[?#]/)[0];
     const t = path.startsWith('/') ? join(dist, path) : resolve(dirname(join(dist, f)), path);
     assert.ok(existsSync(t), `${f} -> ${u}`);
     if (hash) assert.ok(readFileSync(t, 'utf8').includes(`id="${hash}"`), u);

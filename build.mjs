@@ -1,4 +1,5 @@
 // Renders dist/ from content/*.json. Node built-ins only.
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
 export const LANGS = ['kk', 'ru', 'en'];
 export const PAGES = ['index', 'education', 'portfolio', 'about', 'plans', 'contact'];
@@ -16,6 +17,8 @@ const CMD = { index: 'cat README.md', education: 'git log education', portfolio:
 const bar = file => `<p class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${file}</span></p>`;
 const root = new URL('.', import.meta.url);
 const dist = new URL('dist/', root);
+// A changed file gets a new URL, so a cached page never loads mismatched styles.
+const ver = f => `${f}?v=${createHash('sha256').update(readFileSync(new URL(`src/${f}`, root))).digest('hex').slice(0, 8)}`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ext = (href, text, label) => `<a href="${href}" rel="noopener noreferrer"${label ? ` aria-label="${esc(label)}"` : ''}>${esc(text)}</a>`;
 const CSP = "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'";
@@ -30,26 +33,27 @@ const head = (lang, title, desc, up, extra = '') => `<!doctype html>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="icon" href="${up}icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${up}style.css">
+<link rel="stylesheet" href="${up}${ver('style.css')}">
 ${extra}</head>`;
 
-const timeline = items => `<ol class="timeline">${items.map(i => `<li><p class="when">${esc(i.when)}</p><div><h2>${esc(i.h)}</h2><p>${esc(i.p)}</p></div></li>`).join('')}</ol>`;
+const words = s => esc(s).split(' ').map(w => `<span class="wd">${w}</span>`).join(' ');
+const timeline = items => `<ol class="timeline">${items.map(i => `<li><p class="when">${esc(i.when)}</p><div class="card"><h2>${esc(i.h)}</h2><p>${esc(i.p)}</p></div></li>`).join('')}</ol>`;
 
 const NOTES = [['C', 'w'], ['C♯', 'b'], ['D', 'w'], ['D♯', 'b'], ['E', 'w'], ['F', 'w'], ['F♯', 'b'], ['G', 'w'], ['G♯', 'b'], ['A', 'w'], ['A♯', 'b'], ['B', 'w'], ['C', 'w', 'C²']];
 const piano = h => `<canvas id="grid" aria-hidden="true"></canvas><div class="piano" role="group" aria-label="${esc(h.pianoLabel)}">${NOTES.map(([n, k, l], i) => `<button type="button" class="key ${k}" data-semi="${i}" aria-label="${l || n}"></button>`).join('')}</div><p class="hint">${esc(h.pianoHint)}</p>`;
 
 const body = {
-  index: c => `<h1>${esc(c.home.h1)}</h1><p class="lead">${esc(c.home.intro)}</p><ul class="chips">${STACK.map(s => `<li>${s}</li>`).join('')}</ul>${piano(c.home)}<p><a class="more" href="portfolio.html">${esc(c.home.more)}</a></p>`,
-  education: c => `<h1>${esc(c.pages.education.title)}</h1>${timeline(c.education.items)}`,
-  portfolio: c => { const p = c.portfolio; return `<h1>${esc(c.pages.portfolio.title)}</h1>
-<section><h2>${esc(p.projectsH)}</h2><ul class="projects">${p.projects.map(x => `<li><p class="repo" aria-hidden="true">${new URL(LINKS[x.id].repo).pathname.slice(1)}</p><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><p class="links">${ext(LINKS[x.id].repo, p.repo, `${x.h}: ${p.repo}`)}${LINKS[x.id].demo ? ' ' + ext(LINKS[x.id].demo, p.demo, `${x.h}: ${p.demo}`) : ''}</p></li>`).join('')}</ul></section>
+  index: c => `<h1>${words(c.home.h1)}</h1><p class="lead">${esc(c.home.intro)}</p><ul class="chips">${STACK.map(s => `<li>${s}</li>`).join('')}</ul>${piano(c.home)}<p><a class="more" href="portfolio.html">${esc(c.home.more)}</a></p>`,
+  education: c => `<h1>${words(c.pages.education.title)}</h1>${timeline(c.education.items)}`,
+  portfolio: c => { const p = c.portfolio; return `<h1>${words(c.pages.portfolio.title)}</h1>
+<section><h2>${esc(p.projectsH)}</h2><ul class="projects">${p.projects.map(x => `<li class="card"><p class="repo" aria-hidden="true">${new URL(LINKS[x.id].repo).pathname.slice(1)}</p><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><p class="links">${ext(LINKS[x.id].repo, p.repo, `${x.h}: ${p.repo}`)}${LINKS[x.id].demo ? ' ' + ext(LINKS[x.id].demo, p.demo, `${x.h}: ${p.demo}`) : ''}</p></li>`).join('')}</ul></section>
 <section><h2>${esc(p.workH)}</h2><p>${esc(p.work)}</p></section>
 <section><h2>${esc(p.subjectsH)}</h2><p>${esc(p.subjectsP)}</p><dl class="subjects">${p.subjects.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></section>
 <section><h2>${esc(p.nowH)}</h2><p>${esc(p.now)}</p></section>`; },
-  about: c => `<h1>${esc(c.pages.about.title)}</h1>${c.about.sections.map(s => `<section><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p></section>`).join('')}`,
-  plans: c => `<h1>${esc(c.pages.plans.title)}</h1>${timeline(c.plans.items)}`,
-  contact: c => { const k = c.contact; return `<h1>${esc(c.pages.contact.title)}</h1><p class="lead">${esc(k.intro)}</p>
-<ul class="contacts"><li>${ext(LINKEDIN, k.linkedin)}</li><li>${ext(GITHUB, k.github)}</li></ul>
+  about: c => `<h1>${words(c.pages.about.title)}</h1>${c.about.sections.map(s => `<section class="card"><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p></section>`).join('')}`,
+  plans: c => `<h1>${words(c.pages.plans.title)}</h1>${timeline(c.plans.items)}`,
+  contact: c => { const k = c.contact; return `<h1>${words(c.pages.contact.title)}</h1><p class="lead">${esc(k.intro)}</p>
+<ul class="contacts"><li class="card">${ext(LINKEDIN, k.linkedin)}</li><li class="card">${ext(GITHUB, k.github)}</li></ul>
 <section><h2>${esc(k.formH)}</h2><p>${esc(k.formP)}</p><noscript><p>${esc(k.noscript)}</p></noscript>
 <form id="helper" novalidate hidden data-greeting="${esc(k.greeting)}" data-err-name="${esc(k.errName)}" data-err-msg="${esc(k.errMsg)}" data-copied="${esc(k.copied)}" data-copy-fail="${esc(k.copyFail)}">
 <label for="name">${esc(k.name)}</label><input id="name" autocomplete="name" maxlength="80" aria-describedby="name-err"><p class="err" id="name-err"></p>
@@ -68,7 +72,7 @@ export function build() {
     for (const p of PAGES) {
       const m = c.pages[p], title = p === 'index' ? m.title : `${m.title} | ${c.name}`;
       const alt = LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="../${x}/${p}.html">\n`).join('');
-      writeFileSync(new URL(`${l}/${p}.html`, dist), `${head(l, title, m.desc, '../', alt + '<script src="../app.js" defer></script>\n')}
+      writeFileSync(new URL(`${l}/${p}.html`, dist), `${head(l, title, m.desc, '../', alt + `<script src="../${ver('app.js')}" defer></script>\n`)}
 <body>
 <a class="skip" href="#main">${esc(c.skip)}</a>
 <header><a class="brand" href="index.html">${esc(c.name)}</a>

@@ -43,3 +43,13 @@ Host limitations: first visit runs the host's JavaScript check (aes.js, cookie `
 | HTTP to HTTPS, kk contact form errors and prepared text | passed (the form page may have come from cache) |
 | kk portfolio at 375 px | no overflow, four repository cards |
 | Phone, other browsers, human tester | not run |
+
+## Spacing and animation update, local, 2026-12-03 (AI agent, built-in Chromium browser)
+Owner's report: missing padding on the live pages. Cause, inferred from the screenshots: HTML cached under the host's earlier 30-day rule, combined with new CSS. Fix: padding on `main`, CSS and JS URLs carry a content hash, T06 accepts the query.
+
+| Check | Result |
+|---|---|
+| `node --test` T01–T15 | 15 passed |
+| Overflow, 20 pages x 4 widths | 80 checks, 0 overflow (before three later small CSS edits) |
+| Floating notes: two presses, then cleanup | 2 shown, 0 left |
+| Reduced motion, other browsers, hosted update | not run |
