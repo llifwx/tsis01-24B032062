@@ -63,3 +63,11 @@ Owner's report: missing padding on the live pages. Cause, inferred from the scre
 | kk about at 375 px: padding, no overflow | passed |
 | Piano press adds a note, later removed | passed; smooth motion not judged, the tab was hidden |
 | Phone, other browsers, reduced motion, human tester | not run |
+
+## Microsoft Edge, hosted site, 2026-12-03 (AI agent, headless, prefers-reduced-motion forced)
+| Check | Result |
+|---|---|
+| Six hosted pages rendered at 1280 px or 500 px wide | all content visible in screenshots; no interaction tested |
+| Public links: GitHub profile, four repositories, Bolt demo | HTTP 200 |
+| LinkedIn | 999 to an automated request; not confirmed |
+| Firefox, Safari, real phone, screen reader, human tester | not run |
