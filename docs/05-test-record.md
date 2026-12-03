@@ -25,3 +25,12 @@ Run by the AI agent in the built-in Chromium browser. The owner uploaded the arc
 | Piano sound, other widths, other browsers, phones, human tester | not run on the host |
 
 Host limitations: first visit runs the host's JavaScript check (aes.js, cookie `__test`, `?i=1` in the address), so clients without JavaScript, such as curl, get no page; the host may take up to 72 hours to be reachable everywhere; `index2.html`, the host's default page, remains.
+
+## Redesign, local, 2026-12-03 (AI agent, built-in Chromium browser)
+| Check | Result |
+|---|---|
+| `node --test` T01–T15 | 15 passed |
+| Overflow, 20 pages x 4 widths | 80 checks, 0 overflow |
+| Computed text contrast of 549 text elements per theme, at 1280 px | none below 4.5:1 in light or dark |
+| Piano key lights the note grid, then the grid returns to idle | passed |
+| Reduced motion, other browsers, sound by ear, hosted redesign | not run |

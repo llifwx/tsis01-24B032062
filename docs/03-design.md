@@ -61,5 +61,6 @@ flowchart LR
 | D1 | Pre-generated pages per language, not client-side text replacement | Correct `lang`, titles and links without JavaScript | Build step and 18 generated files |
 | D2 | Message helper instead of a server form | No stored personal data, spam or server code; free hosting restricts mail | Visitor must paste the message into LinkedIn |
 | D3 | System fonts, no CSS framework | No third-party requests; Kazakh letters available on common systems | Slightly different look per system |
+| D4 | Terminal and GitHub-inspired look (owner's request, 2026-12-03); note grid driven by the piano instead of a fake contribution calendar | Fits a developer; shows no invented activity | No code or logo copied from GitHub; CSS page transitions and scroll animation appear only in browsers that support them |
 
 **Reuse:** none at run time. Node.js built-in modules are used only to build and test.

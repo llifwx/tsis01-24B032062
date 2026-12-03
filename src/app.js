@@ -1,6 +1,6 @@
 'use strict';
 // Piano: the audio context is created on the first key press, never on load.
-let ctx;
+let ctx, ripple = () => {};
 function play(key) {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
@@ -14,10 +14,47 @@ function play(key) {
   osc.connect(gain).connect(ctx.destination);
   osc.start(t);
   osc.stop(t + 1.2);
+  ripple(Number(key.dataset.semi));
   key.classList.add('on');
   setTimeout(() => key.classList.remove('on'), 180);
 }
 for (const key of document.querySelectorAll('.key')) key.addEventListener('click', () => play(key));
+
+// Note grid above the piano: one ripple on load and one per note, then drawing stops. No motion if reduced.
+const grid = document.getElementById('grid');
+if (grid) {
+  const COLS = 39, ROWS = 7, LIFE = 1600, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const g = grid.getContext('2d');
+  let waves = [], running = false;
+  const draw = now => {
+    const box = grid.getBoundingClientRect(), r = window.devicePixelRatio || 1, css = getComputedStyle(grid);
+    grid.width = box.width * r;
+    grid.height = box.height * r;
+    g.scale(r, r);
+    const cw = box.width / COLS, ch = box.height / ROWS, gap = Math.max(1, cw * 0.18);
+    waves = waves.filter(w => now - w.t < LIFE);
+    for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) {
+      let v = 0;
+      for (const w of waves) {
+        const age = (now - w.t) / LIFE, d = Math.hypot(x - w.x, (ROWS - 1 - y) * 1.3) - age * 26;
+        v = Math.max(v, (1 - age) * Math.exp(-d * d / 7));
+      }
+      g.fillStyle = css.getPropertyValue('--g' + Math.min(4, Math.ceil(v * 5 - 0.4)));
+      g.fillRect(x * cw, y * ch, cw - gap, ch - gap);
+    }
+    running = waves.length > 0;
+    if (running) requestAnimationFrame(draw);
+  };
+  ripple = semi => {
+    if (still.matches) return;
+    waves.push({ x: (semi + 0.5) * 3, t: performance.now() });
+    if (!running) { running = true; requestAnimationFrame(draw); }
+  };
+  addEventListener('resize', () => { if (!running) requestAnimationFrame(draw); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!running) requestAnimationFrame(draw); });
+  draw(performance.now());
+  ripple(6);
+}
 
 const form = document.getElementById('helper');
 if (form) {

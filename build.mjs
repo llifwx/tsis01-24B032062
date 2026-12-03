@@ -10,6 +10,10 @@ const LINKS = {
 };
 const GITHUB = 'https://github.com/llifwx';
 const LINKEDIN = 'https://www.linkedin.com/in/amina-toktarova-1a774b3aa';
+const STACK = ['Python', 'FastAPI', 'Django', 'PostgreSQL', 'Kafka', 'Redis'];
+// Decorative terminal line per page, hidden from screen readers.
+const CMD = { index: 'cat README.md', education: 'git log education', portfolio: 'ls ~/repos', about: 'cat about.md', plans: 'git branch --list', contact: 'open contact' };
+const bar = file => `<p class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${file}</span></p>`;
 const root = new URL('.', import.meta.url);
 const dist = new URL('dist/', root);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -32,13 +36,13 @@ ${extra}</head>`;
 const timeline = items => `<ol class="timeline">${items.map(i => `<li><p class="when">${esc(i.when)}</p><div><h2>${esc(i.h)}</h2><p>${esc(i.p)}</p></div></li>`).join('')}</ol>`;
 
 const NOTES = [['C', 'w'], ['C♯', 'b'], ['D', 'w'], ['D♯', 'b'], ['E', 'w'], ['F', 'w'], ['F♯', 'b'], ['G', 'w'], ['G♯', 'b'], ['A', 'w'], ['A♯', 'b'], ['B', 'w'], ['C', 'w', 'C²']];
-const piano = h => `<div class="piano" role="group" aria-label="${esc(h.pianoLabel)}">${NOTES.map(([n, k, l], i) => `<button type="button" class="key ${k}" data-semi="${i}" aria-label="${l || n}"></button>`).join('')}</div><p class="hint">${esc(h.pianoHint)}</p>`;
+const piano = h => `<canvas id="grid" aria-hidden="true"></canvas><div class="piano" role="group" aria-label="${esc(h.pianoLabel)}">${NOTES.map(([n, k, l], i) => `<button type="button" class="key ${k}" data-semi="${i}" aria-label="${l || n}"></button>`).join('')}</div><p class="hint">${esc(h.pianoHint)}</p>`;
 
 const body = {
-  index: c => `<h1>${esc(c.home.h1)}</h1><p class="lead">${esc(c.home.intro)}</p>${piano(c.home)}<p><a class="more" href="portfolio.html">${esc(c.home.more)}</a></p>`,
+  index: c => `<h1>${esc(c.home.h1)}</h1><p class="lead">${esc(c.home.intro)}</p><ul class="chips">${STACK.map(s => `<li>${s}</li>`).join('')}</ul>${piano(c.home)}<p><a class="more" href="portfolio.html">${esc(c.home.more)}</a></p>`,
   education: c => `<h1>${esc(c.pages.education.title)}</h1>${timeline(c.education.items)}`,
   portfolio: c => { const p = c.portfolio; return `<h1>${esc(c.pages.portfolio.title)}</h1>
-<section><h2>${esc(p.projectsH)}</h2><ul class="projects">${p.projects.map(x => `<li><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><p class="links">${ext(LINKS[x.id].repo, p.repo, `${x.h}: ${p.repo}`)}${LINKS[x.id].demo ? ' ' + ext(LINKS[x.id].demo, p.demo, `${x.h}: ${p.demo}`) : ''}</p></li>`).join('')}</ul></section>
+<section><h2>${esc(p.projectsH)}</h2><ul class="projects">${p.projects.map(x => `<li><p class="repo" aria-hidden="true">${new URL(LINKS[x.id].repo).pathname.slice(1)}</p><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><p class="links">${ext(LINKS[x.id].repo, p.repo, `${x.h}: ${p.repo}`)}${LINKS[x.id].demo ? ' ' + ext(LINKS[x.id].demo, p.demo, `${x.h}: ${p.demo}`) : ''}</p></li>`).join('')}</ul></section>
 <section><h2>${esc(p.workH)}</h2><p>${esc(p.work)}</p></section>
 <section><h2>${esc(p.subjectsH)}</h2><p>${esc(p.subjectsP)}</p><dl class="subjects">${p.subjects.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></section>
 <section><h2>${esc(p.nowH)}</h2><p>${esc(p.now)}</p></section>`; },
@@ -70,7 +74,7 @@ export function build() {
 <header><a class="brand" href="index.html">${esc(c.name)}</a>
 <nav class="langs" aria-label="${esc(c.langLabel)}">${LANGS.map(x => `<a href="../${x}/${p}.html" lang="${x}" hreflang="${x}"${x === l ? ' aria-current="true"' : ''}>${esc(C[x].label)}</a>`).join('')}</nav>
 <nav class="main" aria-label="${esc(c.navLabel)}">${PAGES.map(x => `<a href="${x}.html"${x === p ? ' aria-current="page"' : ''}>${esc(c.pages[x].nav)}</a>`).join('')}</nav></header>
-<main id="main" tabindex="-1">${body[p](c)}</main>
+<main id="main" tabindex="-1">${bar(`~/amina/${l}/${p}`)}<p class="cmd" aria-hidden="true"><span>${CMD[p]}</span></p><div class="page ${p}">${body[p](c)}</div></main>
 <footer><p>${esc(c.privacyFooter)} <a href="contact.html#privacy">${esc(c.contact.privacyH)}</a></p></footer>
 </body></html>
 `);
@@ -78,11 +82,11 @@ export function build() {
   }
   const choose = (cls, f) => `<div class="${cls}">${LANGS.map(l => f(l, C[l])).join('')}</div>`;
   writeFileSync(new URL('index.html', dist), `${head('en', LANGS.map(l => C[l].name).filter((n, i, a) => a.indexOf(n) === i).join(' / '), C.en.pages.index.desc, '')}
-<body><main class="chooser"><h1 lang="en">${esc(C.en.name)}</h1><nav aria-label="Тіл / Язык / Language">${LANGS.map(l => `<a href="${l}/index.html" lang="${l}" hreflang="${l}">${esc(C[l].label)}</a>`).join('')}</nav></main></body></html>
+<body><main class="chooser">${bar('~/amina')}<p class="cmd" aria-hidden="true"><span>ls languages/</span></p><h1 lang="en">${esc(C.en.name)}</h1><nav aria-label="Тіл / Язык / Language">${LANGS.map(l => `<a href="${l}/index.html" lang="${l}" hreflang="${l}">${esc(C[l].label)}</a>`).join('')}</nav></main></body></html>
 `);
   // Root-absolute URLs: the server shows this page at any depth.
   writeFileSync(new URL('404.html', dist), `${head('en', `404 | ${C.en.name}`, C.en.nf.h, '/')}
-<body><main class="chooser"><h1>404</h1>${choose('nf', (l, c) => `<section lang="${l}"><h2>${esc(c.nf.h)}</h2><p>${esc(c.nf.p)}</p><a href="/${l}/index.html">${esc(c.label)}: ${esc(c.nf.link)}</a></section>`)}</main></body></html>
+<body><main class="chooser">${bar('~/amina')}<p class="cmd" aria-hidden="true"><span>cd: no such file or directory</span></p><h1>404</h1>${choose('nf', (l, c) => `<section lang="${l}"><h2>${esc(c.nf.h)}</h2><p>${esc(c.nf.p)}</p><a href="/${l}/index.html">${esc(c.label)}: ${esc(c.nf.link)}</a></section>`)}</main></body></html>
 `);
   for (const f of ['style.css', 'app.js', 'icon.svg', '.htaccess']) copyFileSync(new URL(`src/${f}`, root), new URL(f, dist));
 }
