@@ -4,7 +4,7 @@ Reviewer: read-only Claude subagent, on commit 0780fa4. It ran nothing. Fixes: C
 
 | ID | Finding | Handling | Evidence | Owner decision |
 |---|---|---|---|---|
-| R-01 | No HTTPS redirect | Deferred: the host may terminate TLS at a proxy, so a blind redirect could loop | Test on the host | pending |
+| R-01 | No HTTPS redirect | Deferred, then fixed on the host: 302 rule in .htaccess, no HSTS | 05-test-record, hosted checks | pending |
 | R-02 | Weak piano focus ring | Fixed: white ring with black inset | Keyboard check, 05-test-record | pending |
 | R-03, R-04 | T08 and T13 did not prove behaviour | Fixed: T13–T15 run the real app.js | 15/15; T15 fails on the 0780fa4 app.js | pending |
 | R-05–R-07 | Weak content, privacy and CSP tests | Fixed in T04, T05, T09, T10 | 15/15 | pending |

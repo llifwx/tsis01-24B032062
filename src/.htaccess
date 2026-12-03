@@ -5,3 +5,9 @@ Options -Indexes
 Header set X-Content-Type-Options "nosniff"
 Header set X-Frame-Options "DENY"
 </IfModule>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://aminatoktarova.free.je%{REQUEST_URI} [R=302,L]
+</IfModule>

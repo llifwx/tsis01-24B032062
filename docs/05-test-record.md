@@ -8,3 +8,20 @@ All entries were run locally by the AI agent on 2026-12-03, Windows 11. No human
 | Horizontal overflow, 20 pages x 320/375/768/1280 px, same-origin iframes in the built-in Chromium browser | 80 checks, 0 overflow |
 | Keyboard: Tab on kk home | reaches links, then piano keys; focus ring visible |
 | Second browser, hosted site, screen reader, human user | not run |
+
+## Hosted checks, https://aminatoktarova.free.je, 2026-12-03
+Run by the AI agent in the built-in Chromium browser. The owner uploaded the archive; the agent added the redirect through File Manager.
+
+| Check | Result |
+|---|---|
+| HTTPS page load, secure context | passed |
+| 20 pages, style.css, app.js, icon.svg: status 200, SHA-256 prefix (32 bits) equal to the local build | 23 of 23 |
+| http://…/ru/contact.html before the redirect rule | stayed on HTTP (R-01 confirmed) |
+| http://…/en/about.html after the rule (302) | ended on HTTPS, no loop |
+| Unknown address | status 404, three-language page |
+| Headers: UTF-8, nosniff, X-Frame-Options DENY | present |
+| ru contact form (over HTTP, before the rule): empty, valid, edited | errors and focus; text prepared, `<b>` plain; stale result hidden |
+| kk home at 375 px, en portfolio at 1280 px | no horizontal overflow |
+| Piano sound, other widths, other browsers, phones, human tester | not run on the host |
+
+Host limitations: first visit runs the host's JavaScript check (aes.js, cookie `__test`, `?i=1` in the address), so clients without JavaScript, such as curl, get no page; the host may take up to 72 hours to be reachable everywhere; `index2.html`, the host's default page, remains.
