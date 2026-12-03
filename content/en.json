@@ -1,6 +1,6 @@
 {
  "lang":"en","label":"English","name":"Amina Toktarova","skip":"Skip to content","navLabel":"Main","langLabel":"Language",
- "privacyFooter":"This site sets no cookies of its own and collects no data.",
+ "privacyFooter":"The site's code sets no cookies and collects no data; the host may keep technical logs.",
  "pages":{
   "index":{"nav":"Home","title":"Amina Toktarova: backend developer and KBTU student","desc":"Personal site of Amina Toktarova, Information Systems student at KBTU and backend developer."},
   "education":{"nav":"Education","title":"Education","desc":"Amina Toktarova's education: KBTU, Information Systems, and previous school."},
@@ -46,6 +46,6 @@
   "formH":"Prepare a message","formP":"Write here, copy the text and paste it into LinkedIn. This page sends nothing.",
   "name":"Your name","msg":"Message","button":"Prepare message","resultH":"Your message is ready","copy":"Copy text","copied":"Copied.","copyFail":"Could not copy. Select the text and copy it yourself.",
   "errName":"Enter your name (2 to 60 characters).","errMsg":"Write a message (10 to 500 characters).","greeting":"Hello Amina, this is","noscript":"The message helper needs JavaScript. You can write to me on LinkedIn directly.",
-  "privacyH":"Privacy","privacy":"This site uses no cookies of its own, analytics or third-party scripts. Text you type stays in your browser. The free hosting provider may run its own browser check and keep technical logs. GitHub and LinkedIn follow their own privacy rules."},
+  "privacyH":"Privacy","privacy":"This site uses no cookies of its own, analytics or third-party scripts. Text you type stays in your browser. The free hosting provider may run its own browser check, set a cookie for it and keep technical logs. GitHub and LinkedIn follow their own privacy rules."},
  "nf":{"h":"Page not found","p":"Choose a language to go to the home page.","link":"Home"}
 }

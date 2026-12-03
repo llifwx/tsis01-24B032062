@@ -41,6 +41,13 @@ if (form) {
     out.value = `${form.dataset.greeting} ${name.value.trim()}.\n\n${msg.value.trim()}`;
     out.focus();
   });
+  form.addEventListener('input', e => {
+    if (e.target === out) return;
+    result.hidden = true;
+    status.textContent = '';
+    e.target.removeAttribute('aria-invalid');
+    $(e.target.id + '-err').textContent = '';
+  });
   $('copy').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(out.value);
