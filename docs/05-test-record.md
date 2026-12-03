@@ -1,5 +1,5 @@
 # Test record
-All entries were run locally by the AI agent on 2026-12-03, Windows 11. No human tester and no hosted run yet.
+The first table was run locally by the AI agent on 2026-12-03, Windows 11, before the launch. Hosted checks follow below. No human tester yet.
 
 | Check | Result |
 |---|---|
