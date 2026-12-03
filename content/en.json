@@ -1,0 +1,51 @@
+{
+ "lang":"en","label":"English","name":"Amina Toktarova","skip":"Skip to content","navLabel":"Main","langLabel":"Language",
+ "privacyFooter":"This site sets no cookies of its own and collects no data.",
+ "pages":{
+  "index":{"nav":"Home","title":"Amina Toktarova: backend developer and KBTU student","desc":"Personal site of Amina Toktarova, Information Systems student at KBTU and backend developer."},
+  "education":{"nav":"Education","title":"Education","desc":"Amina Toktarova's education: KBTU, Information Systems, and previous school."},
+  "portfolio":{"nav":"Portfolio","title":"Subjects and projects","desc":"Completed subjects, projects and work experience of Amina Toktarova."},
+  "about":{"nav":"About","title":"Interests and activities","desc":"Music, achievements and volunteering of Amina Toktarova."},
+  "plans":{"nav":"Plans","title":"Plans","desc":"Study and career plans of Amina Toktarova."},
+  "contact":{"nav":"Contact","title":"Contact","desc":"How to contact Amina Toktarova, and the privacy statement."}
+ },
+ "home":{"h1":"I write backends by day and play keys after.","intro":"I'm Amina, a third-year Information Systems student at KBTU in Almaty and a Python backend developer. Outside code I play piano, guitar and ukulele.","pianoLabel":"Playable piano, one octave","pianoHint":"Press a key to hear it. Sound plays only when you do.","more":"See my subjects and projects"},
+ "education":{"items":[
+  {"when":"2024 – 2028 (expected)","h":"Kazakh-British Technical University (KBTU), Almaty","p":"Bachelor's degree in Information Systems, School of Information Technology and Engineering. I am in my third year and study in English."},
+  {"when":"Before university","h":"General Secondary School No. 157","p":"I finished school here before entering KBTU in 2024."}]},
+ "portfolio":{
+  "subjectsH":"Completed subjects","subjectsP":"A selection from my first two years.",
+  "subjects":[
+   ["Programming Principles I and II","The basics of programming, from control flow and functions to larger programs."],
+   ["Discrete Structures","Logic, sets, relations and graphs used in computer science."],
+   ["Algorithms and Data Structures","Choosing suitable structures and judging how fast a solution is."],
+   ["Databases","Relational modelling and SQL."],
+   ["Object-Oriented Programming and Design","Classes, interfaces and the structure of object-oriented programs."],
+   ["Web Development","How web pages and web applications are built."],
+   ["IT Infrastructure and Computer Networks","How networks and the systems around them work."],
+   ["Computer Systems Architecture","How hardware runs programs."],
+   ["Statistics","Describing data and drawing conclusions from it."],
+   ["Ethical Digital Design","Designing digital products with their users' interests in mind."]],
+  "nowH":"Studying this semester","now":"Software Development Tools, Cybersecurity Fundamentals, Information Systems Fundamentals, Business Fundamentals for Information Systems, Flutter Mobile Development 1, and Volunteering.",
+  "projectsH":"Projects","repo":"Code on GitHub","demo":"Open demo",
+  "projects":[
+   {"id":"ums","h":"University Management System","p":"A team project by six students: course registration, timetables, attendance and grades. I worked on the backend core, the frontend skeleton, deployment and CI."},
+   {"id":"roast","h":"Roast My MR","p":"A command-line tool in Go that reviews GitHub pull requests and GitLab merge requests with a language model and can post the review as a comment."},
+   {"id":"campus","h":"Smart Campus Room Checker","p":"A coursework prototype that checks whether a fictional study room is free. Built twice, in React and in low-code, to compare the two approaches."},
+   {"id":"svoyak","h":"Svoya Igra","p":"A browser quiz for friends: the host opens it on a laptop and players answer from their phones."}],
+  "workH":"Work","work":"Avantage One, Almaty: junior backend developer from February 2025 and backend developer since February 2026. I work with Python, FastAPI, Django, PostgreSQL, Kafka and Redis."},
+ "about":{"sections":[
+  {"h":"Music","p":"I play three instruments: piano, guitar and ukulele."},
+  {"h":"Achievements","p":"I was promoted from junior to backend developer after one year of work, while studying at KBTU."},
+  {"h":"Volunteering","p":"In the Volunteering course at KBTU I had a project with a book club and a game evening."}]},
+ "plans":{"items":[
+  {"when":"Summer 2027","h":"Software engineering internship","p":"I am looking for an internship in backend and distributed systems."},
+  {"when":"2028","h":"Graduation","p":"I expect to complete my bachelor's degree in Information Systems at KBTU."},
+  {"when":"Later","h":"Larger systems","p":"I want to keep growing as a backend engineer and work on systems at a larger scale."}]},
+ "contact":{"intro":"The easiest way to reach me is LinkedIn. My code is on GitHub.","github":"GitHub profile","linkedin":"LinkedIn profile",
+  "formH":"Prepare a message","formP":"Write here, copy the text and paste it into LinkedIn. This page sends nothing.",
+  "name":"Your name","msg":"Message","button":"Prepare message","resultH":"Your message is ready","copy":"Copy text","copied":"Copied.","copyFail":"Could not copy. Select the text and copy it yourself.",
+  "errName":"Enter your name (2 to 60 characters).","errMsg":"Write a message (10 to 500 characters).","greeting":"Hello Amina, this is","noscript":"The message helper needs JavaScript. You can write to me on LinkedIn directly.",
+  "privacyH":"Privacy","privacy":"This site uses no cookies of its own, analytics or third-party scripts. Text you type stays in your browser. The free hosting provider may run its own browser check and keep technical logs. GitHub and LinkedIn follow their own privacy rules."},
+ "nf":{"h":"Page not found","p":"Choose a language to go to the home page.","link":"Home"}
+}

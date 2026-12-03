@@ -1,0 +1,7 @@
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+Options -Indexes
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "DENY"
+</IfModule>
