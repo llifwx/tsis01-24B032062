@@ -53,3 +53,13 @@ Owner's report: missing padding on the live pages. Cause, inferred from the scre
 | Overflow, 20 pages x 4 widths | 80 checks, 0 overflow (before three later small CSS edits) |
 | Floating notes: two presses, then cleanup | 2 shown, 0 left |
 | Reduced motion, other browsers, hosted update | not run |
+
+## Hosted spacing and animation update, 2026-12-03 (AI agent, built-in Chromium browser)
+| Check | Result |
+|---|---|
+| SHA-256 prefix of 23 public files equal to commit a4f119b's build; all sent with no-cache | 23 of 23 |
+| HTTP to HTTPS (ru about) | passed |
+| en contact form: errors, focus, prepared text | passed |
+| kk about at 375 px: padding, no overflow | passed |
+| Piano press adds a note, later removed | passed; smooth motion not judged, the tab was hidden |
+| Phone, other browsers, reduced motion, human tester | not run |
