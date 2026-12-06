@@ -6,7 +6,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, LANGS, PAGES } from '../build.mjs';
 build();
-const dist = fileURLToPath(new URL('../dist/', import.meta.url));
+const dist = fileURLToPath(new URL('../src/', import.meta.url));
 const get = f => readFileSync(join(dist, f), 'utf8');
 const all = LANGS.flatMap(l => PAGES.map(p => `${l}/${p}.html`));
 const html = [...all, 'index.html', '404.html'];
@@ -21,7 +21,14 @@ test('T02 lang, UTF-8 and same-page language links (AC-02)', () => {
   for (const l of LANGS) for (const p of PAGES) {
     const h = get(`${l}/${p}.html`);
     assert.match(h, new RegExp(`<html lang="${l}">`)); assert.match(h, /<meta charset="utf-8">/);
-    for (const x of LANGS) assert.ok(h.includes(`href="../${x}/${p}.html" lang="${x}"`), `${l}/${p}->${x}`);
+    for (const x of LANGS) assert.ok(h.includes(`href="../${x}/${p}.html" data-testid="lang-${x}" lang="${x}"`), `${l}/${p}->${x}`);
+  }
+});
+test('T16 course check markers: language test ids on every page, all eight data-section blocks', () => {
+  for (const f of [...all, 'index.html']) for (const l of LANGS) assert.equal(get(f).split(`data-testid="lang-${l}"`).length - 1, 1, `${f} lang-${l}`);
+  for (const l of LANGS) {
+    const found = PAGES.flatMap(p => [...get(`${l}/${p}.html`).matchAll(/data-section="([a-z]+)"/g)].map(m => m[1]));
+    assert.deepEqual(found.sort(), ['activities', 'contact', 'education', 'intro', 'plans', 'privacy', 'projects', 'subjects'], l);
   }
 });
 test('T03 content has the same shape in all languages, no empty text', () => {
