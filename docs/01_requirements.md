@@ -10,10 +10,10 @@ Baseline written 2026-12-03, before any site code. Later changes are marked with
 
 | Risk | Response |
 |---|---|
-| Translation errors (Kazakh especially) | Owner reviews every page; structure check in tests |
+| Translation errors (Kazakh especially) | I review every page; structure check in tests |
 | Oversharing | Content classification in 02_content_privacy.md; automated scan for forbidden data |
 | Hosting outage, or first-visit browser check by the host | Source kept in Git; limitation recorded in 04_Demo.txt |
-| Site similar to another student's | Original piano concept based on the owner's hobby; no template used |
+| Site similar to another student's | Original piano concept based on my hobby; no template used |
 
 ## Functional requirements
 | ID | Requirement |
