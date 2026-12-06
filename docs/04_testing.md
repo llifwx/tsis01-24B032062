@@ -2,7 +2,7 @@
 Working source for `tests.csv` (one row per test and criterion). Automated tests: `tests/site.test.mjs`, 16 of 16 passed on 2026-12-06 (T16 added for the course check markers). Who ran each check is stated in each heading.
 
 ## Manual test with another person
-Not done yet. To be filled in by the owner after a real session: tester (initials only), date, device and browser, tasks given, what the tester said, and what was changed.
+Not done. No test with another person took place before the deadline. All browser checks below were run by the AI agent, and the owner checked the live site in their own browser. This is a known gap in the evidence.
 
 ## Traceability
 
@@ -39,7 +39,7 @@ Not done yet. To be filled in by the owner after a real session: tester (initial
 | Graceful failure | 404 page in three languages; links work without JavaScript; a notice replaces the form |
 
 ## Proofreading
-`proofreading.md` lists all 113 text keys side by side in the three languages. Owner review: not yet confirmed.
+`proofreading.md` lists all 113 text keys side by side in the three languages. A full line-by-line review by the owner was not recorded; the Kazakh findings of the review are handled in 05_ai_review.md (R-09).
 
 ## Check log
 The first table was run locally by the AI agent on 2026-12-03, Windows 11, before the launch. Hosted checks follow below. No human tester yet.
@@ -114,3 +114,10 @@ Owner's report: missing padding on the live pages. Cause, inferred from the scre
 | Public links: GitHub profile, four repositories, Bolt demo | HTTP 200 |
 | LinkedIn | 999 to an automated request; not confirmed |
 | Firefox, Safari, real phone, screen reader, human tester | not run |
+
+## Refactoring regression check, local, 2026-12-06 (AI agent, built-in Chromium browser)
+| Check | Result |
+|---|---|
+| `node --test` T01–T16 after the app.js refactoring (bc38527) | 16 passed |
+| Two piano presses on ru home: note grid, floating notes | grid lit; 2 notes shown, 0 left after 1.5 s; no script errors |
+| Pointer over a portfolio card | glow coordinates set |
