@@ -28,11 +28,13 @@ UTF-8 by default; `404.html` for unknown addresses; no directory listing; `nosni
 | 2fc6092 | 2026-12-03 | Redesign hosted, hashes | 23 of 23; host cached pages for 30 days (defect) |
 | efa687f, a4f119b | 2026-12-03 | no-cache on every response, versioned CSS and JS, hashes | 23 of 23 |
 | a4f119b | 2026-12-03 | Six pages in Microsoft Edge (headless), screenshots below | rendered |
+| bc38527 | 2026-12-06 | Owner uploaded the new src/; SHA-256 prefix of 23 public files, no-cache header, unknown address | 23 of 23 equal; 404 |
+| same | 2026-12-06 | Course markers and 375 px width on 13 hosted pages (ru, kk, en); click on lang-kk from ru home | markers present, no overflow; lang changed to kk |
 
 Screenshots (Microsoft Edge, hosted, 2026-12-03): `evidence/home-ru.png`, `evidence/port-en.png`, `evidence/edu-kk.png`, `evidence/contact-en.png`, `evidence/about-ru.png`, `evidence/mob-kk.png` (500 px).
 
 ## Limitations
 - The host runs a JavaScript browser check on the first visit (cookie `__test`, `?i=1` in the address), so clients without JavaScript, such as curl, get no page.
 - The host's default `index2.html` remains in `htdocs`.
-- Not tested: a real phone, Firefox, Safari, a screen reader, keyboard use on every page.
+- One phone session only (iPhone, by another person, reported by the owner). Not tested: Firefox, a screen reader, keyboard use on every page.
 - LinkedIn answers automated requests with status 999, so the link was not confirmed automatically.

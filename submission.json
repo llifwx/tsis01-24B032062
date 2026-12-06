@@ -11,7 +11,7 @@
   "has_auth": false,
   "known_limitations": [
     "The host runs a JavaScript browser check on the first visit, so the site does not open without JavaScript.",
-    "Not tested on a real phone, Firefox, Safari or with a screen reader.",
+    "Tested on one phone (iPhone) by one person only; not tested in Firefox or with a screen reader.",
     "The LinkedIn link could not be confirmed by an automated request (status 999).",
     "Page transitions and scroll animations appear only in browsers that support them."
   ]

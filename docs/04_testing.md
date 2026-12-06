@@ -2,7 +2,17 @@
 Working source for `tests.csv` (one row per test and criterion). Automated tests: `tests/site.test.mjs`, 16 of 16 passed on 2026-12-06 (T16 added for the course check markers). Who ran each check is stated in each heading.
 
 ## Manual test with another person
-Not done. No test with another person took place before the deadline. All browser checks below were run by the AI agent, and the owner checked the live site in their own browser. This is a known gap in the evidence.
+Reported by the owner on 2026-12-06. The tester's own words were not recorded; this is the owner's summary.
+
+| Item | Value |
+|---|---|
+| Tester | N. L. (initials only) |
+| Device | iPhone 17 Pro |
+| Tasks done | switched the language, played the piano, opened every page |
+| Comments | liked everything; no problems reported |
+| Changes made | none needed |
+
+All other browser checks below were run by the AI agent.
 
 ## Traceability
 
