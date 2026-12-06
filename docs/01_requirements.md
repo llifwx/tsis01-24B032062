@@ -1,6 +1,6 @@
 # Requirements baseline (TSIS #01)
 
-Written 2026-12-03, before any site code.
+Baseline written 2026-12-03, before any site code. Later changes are marked with their iteration. The same items are in `requirements.csv`.
 
 **Audience:** the course teacher, classmates, and engineers or recruiters who want a short, truthful profile.
 **User goals:** learn who Amina is, what she studies and builds, and how to reach her, in Kazakh, Russian or English.
@@ -11,7 +11,7 @@ Written 2026-12-03, before any site code.
 | Risk | Response |
 |---|---|
 | Translation errors (Kazakh especially) | Owner reviews every page; structure check in tests |
-| Oversharing | Content classification in 02-content-privacy.md; automated scan for forbidden data |
+| Oversharing | Content classification in 02_content_privacy.md; automated scan for forbidden data |
 | Hosting outage, or first-visit browser check by the host | Source kept in Git; limitation recorded in 04_Demo.txt |
 | Site similar to another student's | Original piano concept based on the owner's hobby; no template used |
 
@@ -39,6 +39,7 @@ Written 2026-12-03, before any site code.
 | NFR-05 | Security | HTTPS; CSP without inline scripts; external links use rel="noopener". |
 | NFR-06 | Performance | Each page with CSS and JS is under 100 kB uncompressed. |
 | NFR-07 | Maintainability | Text lives in content/*.json, separate from templates; no runtime dependencies. |
+| NFR-08 | Look and motion | Developer-style look; animations stay decorative and stop under reduced motion. Added in iteration 3 at the owner's request (2026-12-03). |
 
 ## User stories and acceptance criteria
 | Story | Criterion (Given / When / Then) | Requirements |
@@ -53,12 +54,15 @@ Written 2026-12-03, before any site code.
 | US-08 As a curious visitor I want to play | **AC-13** Given the home page, when I press a key, then a note plays; no sound plays before that. | FR-10 |
 
 ## Backlog
+Iterations: 1 baseline and first usable version; 2 review, corrections and launch; 3 redesign after launch; 4 submission layout (2026-12-06).
 | Priority | Item | Iteration |
 |---|---|---|
 | Must | Content, generator, six pages in three languages | 1 |
 | Must | Language switching, responsive layout, accessibility | 1 |
 | Must | Automated tests, agentic review, corrections | 2 |
-| Must | Deployment and hosted checks | 2 |
+| Must | Deployment and hosted checks, HTTPS redirect (NFR-05) | 2 |
+| Should | Terminal-style redesign and animations (NFR-08) | 3 |
+| Must | Course submission layout and automated-check markers | 4 |
 | Should | Message helper | 1 |
 | Could | Playable piano | 1 |
 | Won't now | Login, additional languages | - |

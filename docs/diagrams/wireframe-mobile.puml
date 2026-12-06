@@ -1,0 +1,16 @@
+@startsalt
+title Mobile wireframe, 375 px (baseline before code)
+{+
+  { Name | [KK] [RU] [EN] }
+  { "Home  Education  Portfolio" }
+  { "About  Plans  Contact" }
+  ---
+  { <b>Headline }
+  { Intro paragraph }
+  { [C][D][E][F][G][A][B][C] }
+  { "Press a key" }
+  { Links to the sections }
+  ---
+  { Footer: privacy note }
+}
+@endsalt

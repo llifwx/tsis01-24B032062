@@ -1,0 +1,7 @@
+flowchart LR
+  J[content/kk, ru, en .json] --> B[build.mjs]
+  S[assets/style.css, app.js, .htaccess] --> B
+  B --> D[src: static site]
+  T[tests/site.test.mjs] -. checks .-> D
+  D --> I[InfinityFree htdocs]
+  I --> W[Browser]

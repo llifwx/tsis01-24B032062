@@ -1,0 +1,40 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,The home page introduces the owner and shows a language selector.,high,1
+FR-02,FR,,Every main page links to the same page in the other two languages.,high,1
+FR-03,FR,,"Education page: KBTU, major, previous school.",high,1
+FR-04,FR,,Portfolio page: completed subjects and projects with accurate descriptions.,high,1
+FR-05,FR,,"About page: hobbies, achievements, extracurricular activities.",high,1
+FR-06,FR,,Plans page: study and career plans.,high,1
+FR-07,FR,,"Contact page: professional links, message helper, privacy statement.",high,1
+FR-08,FR,,The message helper validates input and shows localized errors; it sends nothing to a server.,medium,1
+FR-09,FR,,A 404 page offers a way back in all three languages.,medium,1
+FR-10,FR,,"The home-page piano plays notes by mouse, touch or keyboard, only after a user action.",low,1
+NFR-01,NFR,,"Responsiveness: No horizontal page scrolling at 320, 375, 768 and 1280 px.",high,1
+NFR-02,NFR,,Usability: Every main page is one click from any other.,high,1
+NFR-03,NFR,,"Accessibility: Skip link, landmarks, one h1, visible focus, labels, text contrast at least 4.5:1, reduced-motion support.",high,1
+NFR-04,NFR,,"Privacy: No cookies, analytics or third-party requests from site code; no forbidden personal data.",high,1
+NFR-05,NFR,,"Security: HTTPS; CSP without inline scripts; external links use rel=""noopener"".",high,2
+NFR-06,NFR,,Performance: Each page with CSS and JS is under 100 kB uncompressed.,medium,1
+NFR-07,NFR,,"Maintainability: Text lives in content/*.json, separate from templates; no runtime dependencies.",high,1
+NFR-08,NFR,,Look and motion: Developer-style look; animations stay decorative and stop under reduced motion.,medium,3
+US-01,US,FR-01,As a visitor I want to choose a language,high,1
+AC-01,AC,US-01,"Given the root page, when I choose Kazakh, Russian or English, then the home page opens in it.",high,1
+AC-02,AC,US-01,"Given any main page, when I switch language, then the same page opens in that language with the right lang.",high,1
+US-02,US,FR-03,As a teacher I want to see the education,high,1
+AC-03,AC,US-02,"Given the education page, when it opens, then KBTU, the major and the school are shown.",high,1
+US-03,US,FR-04,As a recruiter I want to see work,high,1
+AC-04,AC,US-03,"Given the portfolio page, when it opens, then subjects have descriptions and project links work.",high,1
+US-04,US,FR-05,As a classmate I want to know the person,high,1
+AC-05,AC,US-04,"Given the about page, when it opens, then hobbies, achievements and activities are shown.",high,1
+AC-06,AC,US-04,"Given the plans page, when it opens, then plans are shown.",high,1
+US-05,US,FR-07,As a visitor I want to make contact safely,high,1
+AC-07,AC,US-05,"Given the contact page, when it opens, then professional links and the privacy statement appear, without phone or e-mail.",high,1
+AC-08,AC,US-05,"Given invalid input, when I press the button, then a localized error appears and focus moves to the field.",high,1
+AC-09,AC,US-05,"Given valid input, when I press the button, then the message is ready to copy and nothing is sent.",high,1
+US-06,US,NFR-01,As a mobile or keyboard user I want full access,high,1
+AC-10,AC,US-06,"Given a 320 px screen, when I open any page, then nothing overflows.",high,1
+AC-11,AC,US-06,"Given only a keyboard, when I tab, then the skip link and all controls are reachable.",high,1
+US-07,US,FR-09,As a lost visitor I want a way back,high,1
+AC-12,AC,US-07,"Given an unknown URL, when it opens, then links to all three home pages appear.",high,1
+US-08,US,FR-10,As a curious visitor I want to play,low,1
+AC-13,AC,US-08,"Given the home page, when I press a key, then a note plays; no sound plays before that.",low,1

@@ -1,9 +1,52 @@
-# Test record
+# Testing (T6)
+Working source for `tests.csv` (one row per test and criterion). Automated tests: `tests/site.test.mjs`, 16 of 16 passed on 2026-12-06 (T16 added for the course check markers). Who ran each check is stated in each heading.
+
+## Manual test with another person
+Not done yet. To be filled in by the owner after a real session: tester (initials only), date, device and browser, tasks given, what the tester said, and what was changed.
+
+## Traceability
+
+| Criterion | Requirements | Code | Test | Result |
+|---|---|---|---|---|
+| AC-01 | FR-01 | build.mjs chooser | T01; hosted load | Pass |
+| AC-02 | FR-02 | build.mjs header | T02, T03 | Pass |
+| AC-03 | FR-03 | education | T04 | Pass |
+| AC-04 | FR-04 | portfolio | T05; links requested 2026-12-03 | Pass (5 project links: HTTP 200) |
+| AC-05 | FR-05 | about | T04 | Pass |
+| AC-06 | FR-06 | plans | T04 | Pass |
+| AC-07 | FR-07, NFR-04 | contact | T09 | Pass; LinkedIn answers automated requests with 999, not opened by hand |
+| AC-08 | FR-08 | app.js | T14; hosted forms in ru, kk, en | Pass |
+| AC-09 | FR-08 | app.js | T15; hosted forms | Pass |
+| AC-10 | NFR-01 | style.css | Manual: 80 layout checks | Pass locally; hosted at 375 px on two kk pages |
+| AC-11 | NFR-03 | build.mjs, style.css | T07; manual Tab on kk home | Partial: not every page tabbed |
+| AC-12 | FR-09 | 404.html, .htaccess | T11; hosted unknown URL | Pass |
+| AC-13 | FR-10 | app.js | T13 | Pass; not judged by ear |
+| NFR-02 | - | navigation | T06 | Pass |
+| NFR-05 | - | CSP, .htaccess | T10; hosted HTTP to HTTPS | Pass |
+| NFR-06 | - | all | T12 | Pass |
+| NFR-07 | - | content/*.json | T03 | Pass |
+| NFR-08 | - | style.css, app.js | Screenshots with reduced motion forced (Edge) | Partial: motion itself not judged on a real device |
+| Course markers | - | build.mjs | T16 | Pass |
+
+## Security checks
+| Topic | State |
+|---|---|
+| HTTPS | Used; HTTP redirected with 302. No HSTS |
+| Input validation | Length limits; text is set as plain text, never as HTML; nothing is sent |
+| Headers | CSP meta tag, nosniff, X-Frame-Options DENY |
+| Secrets | None in the repository; the owner typed the hosting password |
+| Authentication | Not used |
+| Graceful failure | 404 page in three languages; links work without JavaScript; a notice replaces the form |
+
+## Proofreading
+`proofreading.md` lists all 113 text keys side by side in the three languages. Owner review: not yet confirmed.
+
+## Check log
 The first table was run locally by the AI agent on 2026-12-03, Windows 11, before the launch. Hosted checks follow below. No human tester yet.
 
 | Check | Result |
 |---|---|
-| `node --test` T01–T15 | 15 passed, 0 failed |
+| `node --test` T01–T15 (at that time) | 15 passed, 0 failed |
 | T15 against app.js of 0780fa4 | failed, as intended |
 | Horizontal overflow, 20 pages x 320/375/768/1280 px, same-origin iframes in the built-in Chromium browser | 80 checks, 0 overflow |
 | Keyboard: Tab on kk home | reaches links, then piano keys; focus ring visible |

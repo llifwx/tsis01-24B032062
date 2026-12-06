@@ -1,0 +1,14 @@
+@startsalt
+title Desktop wireframe, 1280 px (baseline before code)
+{+
+  { Name | . | "Home  Education  Portfolio  About  Plans  Contact" | . | [KK] [RU] [EN] }
+  ---
+  { <b>Headline }
+  { Intro paragraph about the owner }
+  { [ C ] [C#] [ D ] [D#] [ E ] [ F ] [F#] [ G ] [G#] [ A ] [A#] [ B ] [ C ] }
+  { "Press a key or use Tab and Enter" }
+  { Links to the sections }
+  ---
+  { Footer: privacy note | Privacy }
+}
+@endsalt

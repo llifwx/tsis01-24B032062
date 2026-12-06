@@ -1,18 +1,22 @@
-# Agentic review log
-Reviewer: read-only Claude subagent, on commit 0780fa4. It ran nothing. Fixes: Claude, commit 25e70b1.
-**Owner decision** stays "pending" until the owner confirms it. The owner confirmed the proposed classification of R-01, R-02, R-04, R-08, R-10 and R-12; this does not mean the owner reproduced each finding.
+# Agentic review (T7)
+**Reviewer:** a separate read-only Claude Code subagent (model Claude Opus 5.5), on commit 0780fa4, 2026-12-03. It read the code and ran nothing. Its exact prompt and complete report are in `ai/exchange-03.md`.
+**Fixes:** Claude Code in the main session, commit 25e70b1, and later commits named below.
+**Decisions:** proposed by the assistant. The owner confirmed R-01, R-02, R-04, R-08, R-10 and R-12 on 2026-12-03. A confirmation means the owner agreed with the classification, not that the owner reproduced each finding. Rows marked "owner to confirm" are still open.
 
-| ID | Finding | Handling | Evidence | Owner decision |
+| ID | Suggestion | Decision | Reason | Evidence (commit, file, test) |
 |---|---|---|---|---|
-| R-01 | No HTTPS redirect | Deferred, then fixed on the host: 302 rule in .htaccess, no HSTS | 05-test-record, hosted checks | corrected, confirmed 2026-12-03 |
-| R-02 | Weak piano focus ring | Fixed: white ring with black inset | Keyboard check, 05-test-record | accepted, confirmed 2026-12-03 |
-| R-03, R-04 | T08 and T13 did not prove behaviour | Fixed: T13–T15 run the real app.js | 15/15; T15 fails on the 0780fa4 app.js | R-04 accepted, confirmed 2026-12-03; R-03 pending |
-| R-05–R-07 | Weak content, privacy and CSP tests | Fixed in T04, T05, T09, T10 | 15/15 | pending |
-| R-08 | Footer contradicted the privacy text | Fixed in three languages | content/*.json | accepted, confirmed 2026-12-03 |
-| R-09 a–d | Kazakh wording | Fixed, with one correction during fixing: the first replacement form was wrong (see below) | content/kk.json | pending |
-| R-09 e–f | ҚБТУ suffix and a calque | Not changed; needs a Kazakh speaker | - | pending |
-| R-10 | Piano labels are hard-coded note names | Rejected: international note names | build.mjs | rejected, confirmed 2026-12-03 |
-| R-11 | Descriptions not checked; layout unproven | Test added; layout measured | T07, 05-test-record | pending |
-| R-12 | Prepared message stays after an edit | Fixed | T15 | accepted, confirmed 2026-12-03 |
+| R-01 | Redirect HTTP to HTTPS with a 301 rule using %{HTTP_HOST} | corrected | The reviewer warned the rule could loop behind the host's proxy. Applied as 302 first, with a fixed host name and an X-Forwarded-Proto check; no HSTS | c9b4fbe, assets/.htaccess; tests.csv: HTTP stayed on HTTP before, HTTPS without a loop after |
+| R-02 | Two-tone focus ring on piano keys (contrast about 2:1) | accepted | Visible focus is NFR-03 | 25e70b1, assets/style.css; keyboard check in 04_testing.md |
+| R-03 | T08 did not test validation; AC-09 had no test | accepted (owner to confirm) | Tests must prove what their titles say | 25e70b1, tests/site.test.mjs T14, T15 |
+| R-04 | T13 matched source text instead of running the piano | accepted | Same reason; app.js now runs in node:vm with a fake DOM | 25e70b1, T13; T15 fails on the 0780fa4 app.js |
+| R-05 | Check content in all languages, project links and contact links | accepted (owner to confirm) | One language per page was not enough | 25e70b1, T04, T05, T09 |
+| R-06 | Wider personal-data scan with generic patterns | accepted (owner to confirm) | The old pattern missed common e-mail and phone forms | 25e70b1, T09 |
+| R-07 | Exact CSP and no inline code or styles in T10 | accepted (owner to confirm) | Regression gap; the code itself was clean | 25e70b1, T10 |
+| R-08 | Footer claimed no data collection, privacy text named host logs | accepted | The two texts contradicted each other | 25e70b1, content/*.json |
+| R-09 a–d | Kazakh wording: locative, possessive, "волонтерлік", owner in "менің ... жобам" | accepted (owner to confirm) | Grammar and meaning; one scripted replacement first expected the wrong letter (ғ), stopped on an assertion and was rerun | 25e70b1, content/kk.json |
+| R-09 e–f | ҚБТУ suffixes; a calque in the headline | open (owner to decide) | Needs a Kazakh speaker; not changed | - |
+| R-10 | Move piano note names into the content files | rejected | Letter note names are international; translating them adds nothing | build.mjs |
+| R-11 | Add tests or records for overflow, keyboard and unique descriptions | accepted (owner to confirm) | AC-10 and AC-11 had no evidence | 25e70b1, T07; 80 layout checks in 04_testing.md |
+| R-12 | Hide the prepared message after an edit | accepted | Copy could copy stale text | 25e70b1, assets/app.js, T15 |
 
-Correction: a scripted replacement expected "волонтерлігы", but the text contained "волонтерліғы" (ғ). The script stopped on an assertion twice and changed no content file. The pair was corrected and rerun.
+Summary: 9 accepted (4 confirmed), 1 corrected, 1 rejected, 1 open.

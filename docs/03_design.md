@@ -1,4 +1,5 @@
-# Software design
+# Software design (T3)
+Editable diagram sources are in `diagrams/`: sitemap, use cases, components, sequence (Mermaid) and desktop and mobile wireframes (PlantUML Salt). The wireframes show the baseline before code; the later redesign (D4) kept the same page structure.
 
 ## Sitemap
 ```mermaid
@@ -43,8 +44,8 @@ flowchart LR
 ```mermaid
 flowchart LR
   J[content/kk, ru, en .json] --> B[build.mjs]
-  S[src/style.css, app.js, .htaccess] --> B
-  B --> D[dist: static HTML]
+  S[assets/style.css, app.js, .htaccess] --> B
+  B --> D[src: static site]
   T[tests/site.test.mjs] -. checks .-> D
   D --> I[InfinityFree htdocs]
   I --> W[Browser]
@@ -54,6 +55,26 @@ flowchart LR
 **Navigation:** one shared navigation on all pages; the current page has `aria-current`.
 **Language switching:** ordinary links between `/kk/x.html`, `/ru/x.html` and `/en/x.html`; works without JavaScript.
 **Storage:** none. The language is part of the URL; messages never leave the page.
+
+## Sequence diagram: message helper
+```mermaid
+sequenceDiagram
+  actor V as Visitor
+  participant F as Contact form
+  participant A as app.js
+  V->>F: types name and message, presses Prepare
+  F->>A: submit event
+  A->>A: check lengths
+  alt invalid
+    A-->>F: localized error, aria-invalid, focus on the field
+  else valid
+    A-->>F: prepared text in a read-only box (plain text)
+    V->>A: presses Copy
+    A-->>V: text on the clipboard; nothing is sent
+  end
+  V->>F: edits a field
+  A-->>F: hides the stale result
+```
 
 ## Decisions
 | ID | Decision | Benefit | Trade-off |
