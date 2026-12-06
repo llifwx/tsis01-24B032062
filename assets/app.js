@@ -1,30 +1,32 @@
 'use strict';
 // Piano: the audio context is created on the first key press, never on load.
+const C4 = 261.626; // Hz, the first key
+const reduced = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 let ctx, ripple = () => {};
 function play(key) {
+  const semi = Number(key.dataset.semi);
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   ctx ||= new AC();
   ctx.resume();
   const t = ctx.currentTime, gain = ctx.createGain(), osc = ctx.createOscillator();
   osc.type = 'triangle';
-  osc.frequency.value = 261.626 * 2 ** (Number(key.dataset.semi) / 12);
+  osc.frequency.value = C4 * 2 ** (semi / 12);
   gain.gain.setValueAtTime(0.25, t);
   gain.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
   osc.connect(gain).connect(ctx.destination);
   osc.start(t);
   osc.stop(t + 1.2);
-  ripple(Number(key.dataset.semi));
+  ripple(semi);
   key.classList.add('on');
   setTimeout(() => key.classList.remove('on'), 180);
 }
 for (const key of document.querySelectorAll('.key')) key.addEventListener('click', () => play(key));
 
 // Note grid above the piano: one ripple on load and one per note, then drawing stops. No motion if reduced.
-const motion = window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const grid = document.getElementById('grid');
 if (grid) {
-  const COLS = 39, ROWS = 7, LIFE = 1600, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const COLS = 39, ROWS = 7, LIFE = 1600;
   const g = grid.getContext('2d');
   let waves = [], running = false, loaded = false;
   const draw = now => {
@@ -47,7 +49,7 @@ if (grid) {
     if (running) requestAnimationFrame(draw);
   };
   ripple = semi => {
-    if (still.matches) return;
+    if (reduced.matches) return;
     const note = document.createElement('span');
     note.className = 'note';
     note.textContent = semi % 2 ? '♪' : '♫';
@@ -57,14 +59,15 @@ if (grid) {
     waves.push({ x: (semi + 0.5) * 3, t: performance.now() });
     if (!running) { running = true; requestAnimationFrame(draw); }
   };
-  addEventListener('resize', () => { if (!running) requestAnimationFrame(draw); });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!running) requestAnimationFrame(draw); });
+  const redraw = () => { if (!running) requestAnimationFrame(draw); };
+  addEventListener('resize', redraw);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
   draw(performance.now());
   ripple(6);
   loaded = true;
 }
 // Cards light up under the pointer.
-if (motion) for (const card of document.querySelectorAll('.card')) card.addEventListener('pointermove', e => {
+if (!reduced.matches) for (const card of document.querySelectorAll('.card')) card.addEventListener('pointermove', e => {
   const b = card.getBoundingClientRect();
   card.style.setProperty('--mx', `${e.clientX - b.left}px`);
   card.style.setProperty('--my', `${e.clientY - b.top}px`);
