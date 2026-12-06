@@ -1,0 +1,4 @@
+Repository: https://github.com/llifwx/Software-TSIS1
+Release tag: v1.0
+Vibe-coding platform: Claude Code (Claude desktop app), model Claude Opus 5.5: https://claude.com/claude-code
+Vibe platform project link: none. Claude Code runs on the student's computer and has no hosted project page; all generated code and the AI exchange records (ai/) are in the repository above.

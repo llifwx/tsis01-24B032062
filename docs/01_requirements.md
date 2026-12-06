@@ -55,6 +55,7 @@ Baseline written 2026-12-03, before any site code. Later changes are marked with
 
 ## Backlog
 Iterations: 1 baseline and first usable version; 2 review, corrections and launch; 3 redesign after launch; 4 submission layout (2026-12-06).
+
 | Priority | Item | Iteration |
 |---|---|---|
 | Must | Content, generator, six pages in three languages | 1 |
